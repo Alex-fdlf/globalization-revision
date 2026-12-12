@@ -128,4 +128,16 @@ function review(){
 const R={'':home,memos,memo,cards:()=>cards(),questions,q:question,exercises,ex:exercise,quiz:()=>quiz(),review};
 const parent={memo:'memos',q:'questions',ex:'exercises'};
 function route(first){const [,a='',b]=location.hash.split('/');(R[a]||home)(b);$$('nav a').forEach(l=>l.hash==='#/'+(parent[a]||a)?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));scrollTo(0,0);if(first!==true)app.focus({preventScroll:true})}
-addEventListener('hashchange',route);route(true);
+// Simple lock: it keeps casual visitors out, but the files stay readable in the public repository.
+const LOCK='8ecd03db6e942e2b5b3aa2ece10bf0305113c71bc49fe9428773d9e3bfadee00', LK=KEY+'-open';
+const start=()=>{document.body.classList.remove('locked');addEventListener('hashchange',route);route(true)};
+const opened=()=>{try{return localStorage.getItem(LK)===LOCK}catch(e){return false}};
+function gate(){
+ document.body.classList.add('locked');
+ app.innerHTML=`<form id="gate"><h1>Revision site</h1><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="main">Open</button><p id="ge" class="no" aria-live="polite"></p></form>`;
+ $('#pw').focus();
+ $('#gate').onsubmit=async e=>{e.preventDefault();const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('#pw').value.trim().toLowerCase()));
+  if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===LOCK){try{localStorage.setItem(LK,LOCK)}catch(e){}start()}
+  else{$('#ge').textContent='Wrong password. Try again.';$('#pw').select()}};
+}
+opened()?start():gate();
