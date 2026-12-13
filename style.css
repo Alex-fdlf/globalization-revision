@@ -1,6 +1,6 @@
 /* Each topic has the colour of one shipping container. */
 :root{--bg:#eef1f2;--paper:#fff;--ink:#14242d;--mute:#51636d;--line:#cdd6da;--act:#0f5c73;--on:#fff;--ok:#1d6b45;--no:#a8321a;--soft:#e2e9eb;
---glob:#b8401f;--actors:#1f5f8b;--econ:#8a6100;--theory:#2f6b4f;--protect:#8b2f4f;--power:#4a4f86;color-scheme:light dark}
+--glob:#b8401f;--actors:#1f5f8b;--econ:#8a6100;--theory:#2f6b4f;--protect:#8b2f4f;--power:#4a4f86;--mix:#3f4d55;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#101a20;--paper:#182630;--ink:#e6edf0;--mute:#9fb1ba;--line:#30434e;--act:#7cc4d8;--on:#0d191f;--ok:#7fcfa3;--no:#f2a08c;--soft:#21323d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -64,3 +64,5 @@ footer{margin-top:3rem;color:var(--mute);font-size:.92rem}
 @media(max-width:700px){.top{flex-direction:column;align-items:flex-start}nav{width:100%;justify-content:space-between}nav{gap:0}nav a{padding:.45rem .28rem;font-size:.8rem}.box{min-height:104px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .locked .top{display:none}#gate{max-width:340px;margin:18vh auto 0;display:grid;gap:.6rem}#gate label{font-weight:600}#gate input{font:inherit;min-height:48px;padding:.5rem .8rem;border:1px solid var(--mute);border-radius:6px;background:var(--paper);color:var(--ink);width:100%}
+
+.why{background:var(--paper);border-radius:6px;padding:.6rem 1.1rem;margin:1rem 0;max-width:72ch}#so{margin-top:3rem}.miss{padding:.8rem 0}

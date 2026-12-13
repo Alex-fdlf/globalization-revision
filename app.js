@@ -1,7 +1,7 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)], app=$('#app');
 const KEY='globalization-revision';
-let S={cards:{},quiz:{},q:{},ex:{}}, canSave=true;
+let S={cards:{},quiz:{},q:{},ex:{},long:{},runs:{},last:{}}, canSave=true;
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){canSave=false}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}};
 const T=id=>TOPICS.find(t=>t.id===id);
@@ -12,18 +12,18 @@ const pick=(list,f)=>filter==='all'?list:list.filter(x=>f(x)===filter);
 const chips=()=>`<div class="row chips" role="group" aria-label="Topic">${[{id:'all',name:'All topics'},...TOPICS].map(t=>`<button data-t="${t.id}" aria-pressed="${t.id===filter}">${t.name}</button>`).join('')}</div>`;
 const wireChips=fn=>$$('.chips button').forEach(b=>b.onclick=()=>{filter=b.dataset.t;fn();const n=$(`.chips [data-t="${filter}"]`);if(n)n.focus()});
 const score=q=>{const s=S.q[q.id];return s&&s.seen?(s.pts||[]).length/q.pts.length:null};
-const missed=()=>({cards:CARDS.filter(c=>S.cards[c[1]]===0),quiz:QUIZ.filter(q=>S.quiz[q[1]]===0),q:QUESTIONS.filter(q=>{const s=score(q);return s!==null&&s<.7})});
+const missed=()=>({cards:CARDS.filter(c=>S.cards[c[1]]===0),quiz:QUIZ.filter(q=>S.quiz[q[1]]===0),long:LONG.filter(q=>S.long[q[1]]===0),q:QUESTIONS.filter(q=>{const s=score(q);return s!==null&&s<.7})});
 
 function home(){
  const d=Math.round((new Date(2026,11,15)-new Date(new Date().setHours(0,0,0,0)))/864e5);
  const when=d>1?`${d} days left`:d===1?'The test is tomorrow':d===0?'The test is today':'Test of 15 December 2026';
- const p=[['Flashcards known',CARDS.filter(c=>S.cards[c[1]]===1).length,CARDS.length],['Questions done',QUESTIONS.filter(q=>score(q)!==null).length,QUESTIONS.length],['Exercises solved',EXOS.filter(e=>S.ex[e.id]).length,EXOS.length],['Quiz right',QUIZ.filter(q=>S.quiz[q[1]]===1).length,QUIZ.length]];
+ const p=[['Flashcards known',CARDS.filter(c=>S.cards[c[1]]===1).length,CARDS.length],['Questions done',QUESTIONS.filter(q=>score(q)!==null).length,QUESTIONS.length],['Exercises solved',EXOS.filter(e=>S.ex[e.id]).length,EXOS.length],['Quick quiz right',QUIZ.filter(q=>S.quiz[q[1]]===1).length,QUIZ.length],['Long quizzes right',LONG.filter(q=>S.long[q[1]]===1).length,LONG.length]];
  app.innerHTML=`<h1>${when}</h1><p class="sub">Read a memo, then answer its open questions without looking. That is the closest thing to the test.</p>
  <div class="row"><a class="btn main" href="#/questions">Practise an open question</a><a class="btn" href="#/review">Review what I missed</a></div>
  ${stack()}<h2>Your progress</h2><div class="prog">${p.map(x=>`<div><span>${x[0]}: <b>${x[1]}</b> of ${x[2]}</span><div class="bar"><i style="width:${100*x[1]/x[2]}%"></i></div></div>`).join('')}</div>
  <p class="sub">${canSave?'Progress is saved in this browser only. Your phone and your computer each keep their own.':'This browser blocks saving, so your progress will be lost when you close the page.'}</p>
  <footer><p>Based on Lectures 1 to 4. Lecture 5 is not included yet. <span class="add">Dotted underline</span> marks facts or arguments added from outside the slides.</p><div id="rs"><button id="reset">Erase my progress</button></div></footer>`;
- $('#reset').onclick=()=>{$('#rs').innerHTML='<p>This erases your answers and scores in this browser.</p><div class="row"><button id="y">Erase everything</button><button id="n" class="main">Keep it</button></div>';$('#n').onclick=home;$('#n').focus();$('#y').onclick=()=>{S={cards:{},quiz:{},q:{},ex:{}};save();home()}};
+ $('#reset').onclick=()=>{$('#rs').innerHTML='<p>This erases your answers and scores in this browser.</p><div class="row"><button id="y">Erase everything</button><button id="n" class="main">Keep it</button></div>';$('#n').onclick=home;$('#n').focus();$('#y').onclick=()=>{S={cards:{},quiz:{},q:{},ex:{},long:{},runs:{},last:{}};save();home()}};
 }
 const stack=()=>`<div class="stack">${TOPICS.map(t=>`<a class="box" style="--c:var(--${t.id})" href="#/memo/${t.id}"><span><b>${t.name}</b></span><span class="s">${t.line}</span></a>`).join('')}</div>`;
 function memos(){app.innerHTML=`<h1>Memos</h1><p class="sub">One page per topic, with the definitions, figures and traps to know.</p>${stack()}`}
@@ -31,7 +31,7 @@ function memo(id){
  const t=T(id);if(!t)return memos();
  const next=TOPICS[t.n%TOPICS.length];
  app.innerHTML=`<div class="memo-h" style="--c:var(--${id})"><h1>${t.name}</h1><p>${t.src}</p></div>${t.memo}
- <h2>Now test yourself</h2><div class="row"><a class="btn main" href="#/questions" data-f>Open questions</a><a class="btn" href="#/cards" data-f>Flashcards</a><a class="btn" href="#/quiz" data-f>Quiz</a></div><p><a href="#/memo/${next.id}">Next memo: ${next.name}</a></p>`;
+ <h2>Now test yourself</h2><div class="row"><a class="btn main" href="#/questions" data-f>Open questions</a><a class="btn" href="#/cards" data-f>Flashcards</a><a class="btn" href="#/long/${id}">40-question quiz</a><a class="btn" href="#/quick" data-f>Quick quiz</a></div><p><a href="#/memo/${next.id}">Next memo: ${next.name}</a></p>`;
  $$('[data-f]').forEach(a=>a.onclick=()=>{filter=id});
  if($('#sim'))sim($('#sim'));
 }
@@ -117,16 +117,61 @@ function quiz(only){
    $('#fb').innerHTML=`<p><span class="${ok?'ok':'no'}">${ok?'Correct.':'The answer is: '+q[2]+'.'}</span> ${q[4]}</p><button class="main" id="nx">${i+1<set.length?'Next question':'See my result'}</button>`;$('#nx').onclick=()=>{i++;show();const h=$('#qh');if(h)h.focus()};$('#nx').focus()})
  };show();
 }
+// LONG QUIZZES: 40 questions per topic, or 60 mixed (10 per topic). The place is saved after each answer.
+const lt=q=>q[0].split('-')[0], MIX='mix';
+const longName=id=>id===MIX?'Everything mixed':id==='review'?'Quiz mistakes':T(id).name;
+const longSet=id=>id===MIX?TOPICS.flatMap(t=>shuffle(LONG.filter(q=>lt(q)===t.id)).slice(0,10)):id==='review'?LONG.filter(q=>S.long[q[1]]===0):LONG.filter(q=>lt(q)===id);
+const longRun=id=>{const r=S.runs[id];return r&&r.n===LONG.length&&r.a.length<r.k.length?r:null};
+const longStart=(id,set,retry)=>{S.runs[id]={n:LONG.length,k:shuffle(set).map(q=>LONG.indexOf(q)),o:set.map(()=>shuffle([0,1,2,3])),a:[],retry:!!retry};save()};
+function quizzes(){
+ const info=id=>{const r=longRun(id),l=S.last[id],n=id===MIX?60:longSet(id).length;return r&&r.a.length?`In progress: question ${r.a.length+1} of ${r.k.length}`:`${n} questions${l?`. Last score: ${l[0]} of ${l[1]}`:''}`};
+ app.innerHTML=`<h1>Quizzes</h1><p class="sub">These questions train the points you need in the open questions. The order changes every time, and you can stop and come back.</p>
+ <div class="stack">${[...TOPICS.map(t=>t.id),MIX].map(id=>`<a class="box" style="--c:var(--${id})" href="#/long/${id}"><span><b>${longName(id)}</b></span><span class="s">${info(id)}</span></a>`).join('')}</div>
+ <h2>Only a few minutes?</h2><a class="btn" href="#/quick">Quick quiz, 10 questions</a>`;
+}
+function long(id){
+ if(id!==MIX&&id!=='review'&&!T(id))return quizzes();
+ if(!longRun(id)){const s=longSet(id);if(!s.length)return review();longStart(id,s)}
+ const r=S.runs[id];
+ app.innerHTML=`<p><a href="#/quiz">All quizzes</a></p><h1>${longName(id)}</h1><div id="z"></div><div id="so"><button id="re">Start over in a new order</button></div>`;
+ const redo=(set,retry)=>{longStart(id,set,retry);long(id);scrollTo(0,0);const h=$('#qh');if(h)h.focus()};
+ $('#re').onclick=()=>{
+  $('#so').innerHTML=`<p>You will lose your place in this quiz (${count(r.a.length,'answer')}).</p><div class="row"><button id="ry">Start over</button><button id="rn" class="main">Keep going</button></div>`;
+  $('#ry').onclick=()=>redo(r.retry||id==='review'?r.k.map(i=>LONG[i]):longSet(id),r.retry);
+  $('#rn').onclick=()=>long(id);$('#rn').focus()};
+ const show=()=>{
+  const z=$('#z'),i=r.a.length,n=r.k.length,good=r.a.filter(Boolean).length;
+  if(i>=n)return end();
+  const q=LONG[r.k[i]],all=[q[2],...q[3]],o=r.o[i].map(j=>all[j]);
+  z.innerHTML=`<p class="tag">Question ${i+1} of ${n}${id===MIX||id==='review'?`. ${T(lt(q)).name}`:''}. ${good} correct so far</p><div class="bar"><i style="width:${100*i/n}%"></i></div><h2 id="qh" tabindex="-1" style="margin-top:1rem">${q[1]}</h2><div class="opts">${o.map(x=>`<button>${x}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>`;
+  $$('.opts button').forEach((b,k)=>b.onclick=()=>{
+   const ok=o[k]===q[2],oq=QUESTIONS.find(x=>x.id===q[0]);r.a.push(ok?1:0);S.long[q[1]]=ok?1:0;save();
+   $$('.opts button').forEach((x,j)=>{x.disabled=true;if(o[j]===q[2])x.classList.add('good')});if(!ok)b.classList.add('bad');
+   $('#fb').innerHTML=`<div class="why"><p>${ok?'<span class="ok">Correct</span>':`<span class="no">Not this one.</span> The correct answer is <b>“${q[2]}”</b>`}, because ${q[4]}</p>${oq?`<p class="tag">Use it in this open question: <a href="#/q/${oq.id}">${oq.q}</a></p>`:''}</div><button class="main" id="nx">${i+1<n?'Next question':'See my result'}</button>`;
+   $('#nx').onclick=()=>{show();$('#qh').focus({preventScroll:true});scrollTo(0,0)};$('#nx').focus()})
+ };
+ const end=()=>{
+  const qs=r.k.map(i=>LONG[i]),bad=qs.filter((q,i)=>!r.a[i]),good=qs.length-bad.length;
+  if(!r.retry&&id!=='review')S.last[id]=[good,qs.length];save();$('#so').hidden=true;
+  const by=TOPICS.map(t=>{const a=r.a.filter((x,i)=>lt(qs[i])===t.id);return [t.name,a.filter(Boolean).length,a.length]}).filter(x=>x[2]);
+  $('#z').innerHTML=`<h2 id="qh" tabindex="-1" class="lead">${good} out of ${qs.length} correct.</h2>
+  <div class="row">${bad.length?`<button class="main" id="rb">Retry my ${count(bad.length,'mistake')}</button>`:''}${id==='review'?'':`<button id="ag">New ${id===MIX?60:longSet(id).length}-question quiz</button>`}<a class="btn" href="#/questions">Open questions</a></div>
+  ${by.length>1?`<h2>By topic</h2><div class="prog">${by.map(x=>`<div><span>${x[0]}: <b>${x[1]}</b> of ${x[2]}</span><div class="bar"><i style="width:${100*x[1]/x[2]}%"></i></div></div>`).join('')}</div>`:''}
+  ${bad.length?`<h2>To remember</h2><ul class="list">${bad.map(q=>`<li class="miss"><b>${q[1]}</b>${q[2]}</li>`).join('')}</ul>`:''}`;
+  if(bad.length)$('#rb').onclick=()=>redo(bad,true);if($('#ag'))$('#ag').onclick=()=>redo(longSet(id));
+ };
+ show();
+}
 function review(){
- const m=missed(),n=m.cards.length+m.quiz.length+m.q.length;
+ const m=missed(),n=m.cards.length+m.quiz.length+m.q.length+m.long.length;
  app.innerHTML=`<h1>Review</h1>${n?`<p class="sub">What you missed stays here until you get it right.</p>
  ${m.q.length?`<h2>${count(m.q.length,'open question')} under 70%</h2><ul class="list">${m.q.map(q=>`<li><a href="#/q/${q.id}"><b>${q.q}</b><span class="tag">${S.q[q.id].pts.length} of ${q.pts.length} points</span></a></li>`).join('')}</ul>`:''}
- ${m.cards.length?`<h2>${count(m.cards.length,'flashcard')}</h2><button class="main" id="rc">Review the cards</button>`:''}${m.quiz.length?`<h2>${count(m.quiz.length,'quiz question')}</h2><button class="main" id="rq">Retry the quiz</button>`:''}`
+ ${m.cards.length?`<h2>${count(m.cards.length,'flashcard')}</h2><button class="main" id="rc">Review the cards</button>`:''}${m.long.length?`<h2>${count(m.long.length,'question')} from the long quizzes</h2><a class="btn main" href="#/long/review">Retry my mistakes</a>`:''}${m.quiz.length?`<h2>${count(m.quiz.length,'quick quiz question')}</h2><button class="main" id="rq">Retry the quiz</button>`:''}`
  :'<p class="lead">Nothing to review yet.</p><p>Cards you mark “Not yet”, wrong quiz answers and open questions under 70% will appear here.</p><div class="row"><a class="btn main" href="#/cards">Start with the flashcards</a></div>'}`;
  if($('#rc'))$('#rc').onclick=()=>cards(m.cards);if($('#rq'))$('#rq').onclick=()=>quiz(m.quiz);
 }
-const R={'':home,memos,memo,cards:()=>cards(),questions,q:question,exercises,ex:exercise,quiz:()=>quiz(),review};
-const parent={memo:'memos',q:'questions',ex:'exercises'};
+const R={'':home,memos,memo,cards:()=>cards(),questions,q:question,exercises,ex:exercise,quiz:quizzes,quick:()=>quiz(),long,review};
+const parent={memo:'memos',q:'questions',ex:'exercises',quick:'quiz',long:'quiz'};
 function route(first){const [,a='',b]=location.hash.split('/');(R[a]||home)(b);$$('nav a').forEach(l=>l.hash==='#/'+(parent[a]||a)?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));scrollTo(0,0);if(first!==true)app.focus({preventScroll:true})}
 // Simple lock: it keeps casual visitors out, but the files stay readable in the public repository.
 const LOCK='8ecd03db6e942e2b5b3aa2ece10bf0305113c71bc49fe9428773d9e3bfadee00', LK=KEY+'-open';
