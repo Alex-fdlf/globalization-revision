@@ -10,3 +10,4 @@ Plain HTML, CSS and JavaScript. Open `index.html` to use it. Progress is saved i
 - Flashcard, quick quiz question or exercise: `data-drills.js`
 - Long quiz question: `data-long.js` (add at the end, so quizzes in progress stay valid)
 - Memo: `data-memos.js`
+- One-night summary of all topics: `data-summary.js`

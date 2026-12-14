@@ -20,13 +20,18 @@ function home(){
  const p=[['Flashcards known',CARDS.filter(c=>S.cards[c[1]]===1).length,CARDS.length],['Questions done',QUESTIONS.filter(q=>score(q)!==null).length,QUESTIONS.length],['Exercises solved',EXOS.filter(e=>S.ex[e.id]).length,EXOS.length],['Quick quiz right',QUIZ.filter(q=>S.quiz[q[1]]===1).length,QUIZ.length],['Long quizzes right',LONG.filter(q=>S.long[q[1]]===1).length,LONG.length]];
  app.innerHTML=`<h1>${when}</h1><p class="sub">Read a memo, then answer its open questions without looking. That is the closest thing to the test.</p>
  <div class="row"><a class="btn main" href="#/questions">Practise an open question</a><a class="btn" href="#/review">Review what I missed</a></div>
- ${stack()}<h2>Your progress</h2><div class="prog">${p.map(x=>`<div><span>${x[0]}: <b>${x[1]}</b> of ${x[2]}</span><div class="bar"><i style="width:${100*x[1]/x[2]}%"></i></div></div>`).join('')}</div>
+ <p><a class="btn" href="#/summary">Only one night? Read the summary</a></p>${stack()}<h2>Your progress</h2><div class="prog">${p.map(x=>`<div><span>${x[0]}: <b>${x[1]}</b> of ${x[2]}</span><div class="bar"><i style="width:${100*x[1]/x[2]}%"></i></div></div>`).join('')}</div>
  <p class="sub">${canSave?'Progress is saved in this browser only. Your phone and your computer each keep their own.':'This browser blocks saving, so your progress will be lost when you close the page.'}</p>
  <footer><p>Based on Lectures 1 to 5. <span class="add">Dotted underline</span> marks facts or arguments added from outside the slides.</p><div id="rs"><button id="reset">Erase my progress</button></div></footer>`;
  $('#reset').onclick=()=>{$('#rs').innerHTML='<p>This erases your answers and scores in this browser.</p><div class="row"><button id="y">Erase everything</button><button id="n" class="main">Keep it</button></div>';$('#n').onclick=home;$('#n').focus();$('#y').onclick=()=>{S={cards:{},quiz:{},q:{},ex:{},long:{},runs:{},last:{}};save();home()}};
 }
 const stack=()=>`<div class="stack">${TOPICS.map(t=>`<a class="box" style="--c:var(--${t.id})" href="#/memo/${t.id}"><span><b>${t.name}</b></span><span class="s">${t.line}</span></a>`).join('')}</div>`;
-function memos(){app.innerHTML=`<h1>Memos</h1><p class="sub">One page per topic, with the definitions, figures and traps to know.</p>${stack()}`}
+function memos(){app.innerHTML=`<h1>Memos</h1><p class="sub">One page per topic, with the definitions, figures and traps to know.</p><p><a class="btn" href="#/summary">All topics on one page</a></p>${stack()}`}
+function summary(){
+ app.innerHTML=`<h1>Everything in one night</h1><p class="sub">Lectures 1 to 5 on one page. Read it twice, then write two or three open questions without looking.</p>${SUMMARY}
+ <h2>Now test yourself</h2><div class="row"><a class="btn main" href="#/questions" id="sq">Open questions</a><a class="btn" href="#/long/mix">Mixed quiz</a><a class="btn" href="#/memos">Full memos</a></div>`;
+ $('#sq').onclick=()=>{filter='all'};
+}
 function memo(id){
  const t=T(id);if(!t)return memos();
  const next=TOPICS[t.n%TOPICS.length];
@@ -171,8 +176,8 @@ function review(){
  :'<p class="lead">Nothing to review yet.</p><p>Cards you mark “Not yet”, wrong quiz answers and open questions under 70% will appear here.</p><div class="row"><a class="btn main" href="#/cards">Start with the flashcards</a></div>'}`;
  if($('#rc'))$('#rc').onclick=()=>cards(m.cards);if($('#rq'))$('#rq').onclick=()=>quiz(m.quiz);
 }
-const R={'':home,memos,memo,cards:()=>cards(),questions,q:question,exercises,ex:exercise,quiz:quizzes,quick:()=>quiz(),long,review};
-const parent={memo:'memos',q:'questions',ex:'exercises',quick:'quiz',long:'quiz'};
+const R={'':home,summary,memos,memo,cards:()=>cards(),questions,q:question,exercises,ex:exercise,quiz:quizzes,quick:()=>quiz(),long,review};
+const parent={summary:'memos',memo:'memos',q:'questions',ex:'exercises',quick:'quiz',long:'quiz'};
 function route(first){const [,a='',b]=location.hash.split('/');(R[a]||home)(b);$$('nav a').forEach(l=>l.hash==='#/'+(parent[a]||a)?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));scrollTo(0,0);if(first!==true)app.focus({preventScroll:true})}
 // Simple lock: it keeps casual visitors out, but the files stay readable in the public repository.
 const LOCK='8ecd03db6e942e2b5b3aa2ece10bf0305113c71bc49fe9428773d9e3bfadee00', LK=KEY+'-open';
