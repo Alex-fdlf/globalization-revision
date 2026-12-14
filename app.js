@@ -22,7 +22,7 @@ function home(){
  <div class="row"><a class="btn main" href="#/questions">Practise an open question</a><a class="btn" href="#/review">Review what I missed</a></div>
  ${stack()}<h2>Your progress</h2><div class="prog">${p.map(x=>`<div><span>${x[0]}: <b>${x[1]}</b> of ${x[2]}</span><div class="bar"><i style="width:${100*x[1]/x[2]}%"></i></div></div>`).join('')}</div>
  <p class="sub">${canSave?'Progress is saved in this browser only. Your phone and your computer each keep their own.':'This browser blocks saving, so your progress will be lost when you close the page.'}</p>
- <footer><p>Based on Lectures 1 to 4. Lecture 5 is not included yet. <span class="add">Dotted underline</span> marks facts or arguments added from outside the slides.</p><div id="rs"><button id="reset">Erase my progress</button></div></footer>`;
+ <footer><p>Based on Lectures 1 to 5. <span class="add">Dotted underline</span> marks facts or arguments added from outside the slides.</p><div id="rs"><button id="reset">Erase my progress</button></div></footer>`;
  $('#reset').onclick=()=>{$('#rs').innerHTML='<p>This erases your answers and scores in this browser.</p><div class="row"><button id="y">Erase everything</button><button id="n" class="main">Keep it</button></div>';$('#n').onclick=home;$('#n').focus();$('#y').onclick=()=>{S={cards:{},quiz:{},q:{},ex:{},long:{},runs:{},last:{}};save();home()}};
 }
 const stack=()=>`<div class="stack">${TOPICS.map(t=>`<a class="box" style="--c:var(--${t.id})" href="#/memo/${t.id}"><span><b>${t.name}</b></span><span class="s">${t.line}</span></a>`).join('')}</div>`;
@@ -117,14 +117,15 @@ function quiz(only){
    $('#fb').innerHTML=`<p><span class="${ok?'ok':'no'}">${ok?'Correct.':'The answer is: '+q[2]+'.'}</span> ${q[4]}</p><button class="main" id="nx">${i+1<set.length?'Next question':'See my result'}</button>`;$('#nx').onclick=()=>{i++;show();const h=$('#qh');if(h)h.focus()};$('#nx').focus()})
  };show();
 }
-// LONG QUIZZES: 40 questions per topic, or 60 mixed (10 per topic). The place is saved after each answer.
+// LONG QUIZZES: 40 questions per topic, or 10 per topic mixed. The place is saved after each answer.
 const lt=q=>q[0].split('-')[0], MIX='mix';
 const longName=id=>id===MIX?'Everything mixed':id==='review'?'Quiz mistakes':T(id).name;
 const longSet=id=>id===MIX?TOPICS.flatMap(t=>shuffle(LONG.filter(q=>lt(q)===t.id)).slice(0,10)):id==='review'?LONG.filter(q=>S.long[q[1]]===0):LONG.filter(q=>lt(q)===id);
-const longRun=id=>{const r=S.runs[id];return r&&r.n===LONG.length&&r.a.length<r.k.length?r:null};
+// Add new LONG questions at the end of the list: quizzes in progress store positions.
+const longRun=id=>{const r=S.runs[id];return r&&r.n<=LONG.length&&r.a.length<r.k.length?r:null};
 const longStart=(id,set,retry)=>{S.runs[id]={n:LONG.length,k:shuffle(set).map(q=>LONG.indexOf(q)),o:set.map(()=>shuffle([0,1,2,3])),a:[],retry:!!retry};save()};
 function quizzes(){
- const info=id=>{const r=longRun(id),l=S.last[id],n=id===MIX?60:longSet(id).length;return r&&r.a.length?`In progress: question ${r.a.length+1} of ${r.k.length}`:`${n} questions${l?`. Last score: ${l[0]} of ${l[1]}`:''}`};
+ const info=id=>{const r=longRun(id),l=S.last[id],n=id===MIX?10*TOPICS.length:longSet(id).length;return r&&r.a.length?`In progress: question ${r.a.length+1} of ${r.k.length}`:`${n} questions${l?`. Last score: ${l[0]} of ${l[1]}`:''}`};
  app.innerHTML=`<h1>Quizzes</h1><p class="sub">These questions train the points you need in the open questions. The order changes every time, and you can stop and come back.</p>
  <div class="stack">${[...TOPICS.map(t=>t.id),MIX].map(id=>`<a class="box" style="--c:var(--${id})" href="#/long/${id}"><span><b>${longName(id)}</b></span><span class="s">${info(id)}</span></a>`).join('')}</div>
  <h2>Only a few minutes?</h2><a class="btn" href="#/quick">Quick quiz, 10 questions</a>`;
@@ -155,7 +156,7 @@ function long(id){
   if(!r.retry&&id!=='review')S.last[id]=[good,qs.length];save();$('#so').hidden=true;
   const by=TOPICS.map(t=>{const a=r.a.filter((x,i)=>lt(qs[i])===t.id);return [t.name,a.filter(Boolean).length,a.length]}).filter(x=>x[2]);
   $('#z').innerHTML=`<h2 id="qh" tabindex="-1" class="lead">${good} out of ${qs.length} correct.</h2>
-  <div class="row">${bad.length?`<button class="main" id="rb">Retry my ${count(bad.length,'mistake')}</button>`:''}${id==='review'?'':`<button id="ag">New ${id===MIX?60:longSet(id).length}-question quiz</button>`}<a class="btn" href="#/questions">Open questions</a></div>
+  <div class="row">${bad.length?`<button class="main" id="rb">Retry my ${count(bad.length,'mistake')}</button>`:''}${id==='review'?'':`<button id="ag">New ${id===MIX?10*TOPICS.length:longSet(id).length}-question quiz</button>`}<a class="btn" href="#/questions">Open questions</a></div>
   ${by.length>1?`<h2>By topic</h2><div class="prog">${by.map(x=>`<div><span>${x[0]}: <b>${x[1]}</b> of ${x[2]}</span><div class="bar"><i style="width:${100*x[1]/x[2]}%"></i></div></div>`).join('')}</div>`:''}
   ${bad.length?`<h2>To remember</h2><ul class="list">${bad.map(q=>`<li class="miss"><b>${q[1]}</b>${q[2]}</li>`).join('')}</ul>`:''}`;
   if(bad.length)$('#rb').onclick=()=>redo(bad,true);if($('#ag'))$('#ag').onclick=()=>redo(longSet(id));

@@ -65,7 +65,20 @@ const CARDS = [
 ['power','Fortune Global 500, US vs Greater China','141 vs 122 (2026)'],
 ['power','Top 100 universities, US vs China','37 vs 16. But in the top 1,000: 187 vs 234.'],
 ['power','Brain drain','The loss of skilled people who emigrate. For the country that receives them, it is a brain gain.'],
-['power','CIPS','China’s cross-border payment system, an alternative to SWIFT.']
+['power','CIPS','China’s cross-border payment system, an alternative to SWIFT.'],
+['mnc','FDI: what is the aim?','To create, develop or control a business abroad. It is part of a firm’s production strategy, not just a financial investment.'],
+['mnc','Where is FDI recorded?','In the financial account of the balance of payments.'],
+['mnc','How many multinationals are there?','About 83,000, with around 850,000 foreign subsidiaries (UNCTAD estimates).'],
+['mnc','Intra-firm trade','Exchanges of goods and services between subsidiaries of the same group: almost one-third of international trade.'],
+['mnc','FDI in 2025: developed vs developing','World $1,624bn. Developed $723bn (45%), developing $901bn (55%).'],
+['mnc','Top four FDI hosts in 2025','US $277bn, Singapore $151bn, Hong Kong $116bn, China $105bn'],
+['mnc','FDI in 2025: Europe and Africa','Europe +39%, to $285bn. Africa −26%, to $70bn.'],
+['mnc','Why does R&D give power?','It keeps a firm, and its country, in the activities with high added value.'],
+['mnc','Share of corporate R&D, 2024','US 47%, EU 16.2%, China 16.1%, Japan 7.8%'],
+['mnc','Corporate R&D since 2013: who rises, who falls?','US 35% → 47%. China 3% → 16%. Japan 19% → 8%. EU 29% → 16%, partly because of Brexit.'],
+['mnc','Top R&D sector: US, China, EU, Japan','US: software (41%). China: ICT hardware (27%). EU: automotive (35%). Japan: automotive (31%).'],
+['mnc','“Prisoners of their industrial models”','The EU and Japan: their R&D stays concentrated in cars, with little in software (7% and 9%).'],
+['mnc','AI: where China leads, where the US leads','China: 64% of players, 76% of patents. US: 53% of venture capital.']
 ];
 // QUIZ: [topic, question, correct answer, [wrong answers], explanation]
 const QUIZ = [
@@ -106,7 +119,14 @@ const QUIZ = [
 ['power','In what share of currency trades is the dollar used?','89%',['28.9%','50%','61%'],'The euro is at 28.9%. Shares add up to 200%.'],
 ['power','Where does China already lead the US?','Number of universities in the top 1,000',['Number of universities in the top 100','Currency trading','Companies in the Global 500'],'234 against 187.'],
 ['power','What is CIPS?','China’s payment system',['A US sanctions law','An EU chip plan','A university ranking'],'It is an alternative to SWIFT.'],
-['power','According to the lecture, what is the cornerstone of American power?','Knowledge',['Sugar','Population','Land'],'It attracts talent, which feeds innovation and powerful companies.']
+['power','According to the lecture, what is the cornerstone of American power?','Knowledge',['Sugar','Population','Land'],'It attracts talent, which feeds innovation and powerful companies.'],
+['mnc','What makes FDI different from other financial flows?','The aim is to develop or control a business abroad',['It is always made by a state','It is repaid with interest','It never crosses a border'],'It is part of a firm’s production and internationalization strategy.'],
+['mnc','Which country received the most FDI in 2025?','The United States',['China','Singapore','Germany'],'$277bn, against $151bn for Singapore, the second.'],
+['mnc','What share of FDI went to developing economies in 2025?','55%',['15%','35%','80%'],'$901bn out of $1,624bn, mainly in Asia.'],
+['mnc','In 2024, US companies made what share of corporate R&D?','47%',['16%','29%','76%'],'That is almost three times the share of the EU or China.'],
+['mnc','In which sector do EU companies invest the most R&D?','Automotive',['ICT software','Health','Aerospace'],'35% of their R&D, against 7% for software.'],
+['mnc','Whose share of corporate R&D fell from 18.9% to 7.8%?','Japan',['China','Germany','The United States'],'Over the same years, 2013 to 2024, China rose from 3% to 16.1%.'],
+['mnc','In AI, where does the US lead China?','Venture capital',['Number of patents','Number of players','All three measures'],'53% against 20%. China leads on players and patents.']
 ];
 // EXERCISES: steps = [label, answer, tolerance, unit, solution]
 const EXOS = [
@@ -121,5 +141,9 @@ const EXOS = [
 {id:'gdp',t:'econ',title:'Atlantis: GDP and trade balance',text:'In billions of euros: C = 70, I = 20, G = 18, X = 30, M = 38.',
  steps:[['What is Atlantis’s GDP?',100,0,'bn','70 + 20 + 18 + (30 − 38) = 108 − 8 = 100'],['What is its trade balance? (use a minus sign for a deficit)',-8,0,'bn','30 − 38 = −8: a deficit.'],['Consumers buy 5 more of foreign phones, so C and M both rise by 5. What is GDP now?',100,0,'bn','75 + 20 + 18 + (30 − 43) = 100. GDP does not change, but the deficit grows to 13.']]},
 {id:'tariff',t:'protect',title:'The cost of a tariff, then of a quota',text:'Demand: Qd = 100 − P. Supply: Qs = P − 20. World price: 40. Small country. Tip: draw the graph first.',
- steps:[['Free trade: how much is imported?',40,0,'units','At P = 40: Qs = 20, Qd = 60. Imports = 60 − 20 = 40.'],['A 25% ad valorem tariff is introduced. New domestic price?',50,0,'','40 × 1.25 = 50'],['New imports?',20,0,'units','At P = 50: Qs = 30, Qd = 50. Imports = 20.'],['Area 1, the producers’ gain?',250,0,'','½ × (20 + 30) × 10 = 250'],['Area 3, the state’s revenue?',200,0,'','Tariff of 10 × 20 imported units = 200'],['Net loss for the country?',100,0,'','Area 2 + area 4 = ½ × 10 × 10 + ½ × 10 × 10 = 100. Check: consumers lose 550, producers gain 250, the state gains 200, and 550 − 250 − 200 = 100.'],['The tariff is replaced by a quota of 20 units. What is the price?',50,0,'','Demand − supply = 20, so (100 − P) − (P − 20) = 20, and P = 50. Same price, but area 3 now goes to licence holders, unless licences are auctioned.']]}
+ steps:[['Free trade: how much is imported?',40,0,'units','At P = 40: Qs = 20, Qd = 60. Imports = 60 − 20 = 40.'],['A 25% ad valorem tariff is introduced. New domestic price?',50,0,'','40 × 1.25 = 50'],['New imports?',20,0,'units','At P = 50: Qs = 30, Qd = 50. Imports = 20.'],['Area 1, the producers’ gain?',250,0,'','½ × (20 + 30) × 10 = 250'],['Area 3, the state’s revenue?',200,0,'','Tariff of 10 × 20 imported units = 200'],['Net loss for the country?',100,0,'','Area 2 + area 4 = ½ × 10 × 10 + ½ × 10 × 10 = 100. Check: consumers lose 550, producers gain 250, the state gains 200, and 550 − 250 − 200 = 100.'],['The tariff is replaced by a quota of 20 units. What is the price?',50,0,'','Demand − supply = 20, so (100 − P) − (P − 20) = 20, and P = 50. Same price, but area 3 now goes to licence holders, unless licences are auctioned.']]},
+{id:'fdi',t:'mnc',title:'FDI in 2025: shares and growth',text:'In 2025, world FDI inflows reached $1,624bn, up 6% on 2024. The US received $277bn. Africa received $70bn, after a fall of 26%.',
+ steps:[['What share of world FDI did the US receive? (one decimal)',17.1,.15,'%','277 ÷ 1,624 = 0.171, so 17.1%: about one dollar in six.'],['How much was world FDI in 2024?',1532,3,'bn','1,624 ÷ 1.06 ≈ 1,532. Divide by 1.06. Taking 6% off 1,624 gives 1,527, which is a common mistake.'],['How much did Africa receive in 2024? (one decimal)',94.6,.5,'bn','70 ÷ (1 − 0.26) = 70 ÷ 0.74 ≈ 94.6']]},
+{id:'rd',t:'mnc',title:'R&D: how much, and in what?',text:'In 2024, the top 2,000 companies invested €1,446bn in R&D. US: €680.8bn, 674 companies, 41% in software. EU: €233.7bn, 7% in software. China: €233.2bn, 525 companies.',
+ steps:[['What is the US share of the total?',47,.5,'%','680.8 ÷ 1,446 ≈ 0.471, so 47%.'],['How much do US companies invest in software R&D?',279,1,'bn','680.8 × 0.41 ≈ 279'],['And EU companies? (one decimal)',16.4,.4,'bn','233.7 × 0.07 ≈ 16.4. The US invests about 17 times more in software, although its total R&D is only about 3 times larger. That is the “qualitative divergence”.'],['Average R&D per Chinese company, in € billion? (two decimals)',.44,.011,'bn','233.2 ÷ 525 ≈ 0.44. For the US: 680.8 ÷ 674 ≈ 1.01. China has many investors, but they are smaller on average.']]}
 ];

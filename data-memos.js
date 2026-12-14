@@ -159,5 +159,52 @@ const TOPICS = [
 <p class="note">Currency shares add up to 200%, because every trade involves two currencies.</p>
 <h2>How the structures link</h2>
 <p>Knowledge comes first. It attracts talent, which feeds innovation, which builds powerful companies. Production power is the result of past investment in knowledge.</p>
-<p class="trap"><b>Trap.</b> Structural power is not simply being rich or strong. It is setting the rules that others have to follow.</p>`}
+<p class="trap"><b>Trap.</b> Structural power is not simply being rich or strong. It is setting the rules that others have to follow.</p>`},
+
+{ id:'mnc', n:7, name:'FDI and R&D', src:'Lecture 5', line:'Multinationals, investment, innovation',
+ memo:`
+<p class="lead">Multinationals organise most of world trade, and their power depends on R&D. The US leads by far, China has caught up with the EU, and Japan has fallen back.</p>
+<h2>Foreign direct investment (FDI)</h2>
+<p class="def">FDI is the purchase of assets abroad in order to create, develop or control a business located outside the national territory.</p>
+<p>It is recorded in the financial account of the balance of payments, but it differs from other financial flows: it is part of a firm's production and internationalization strategy. <span class="add">A portfolio investor buys shares for the return, without wanting control.</span></p>
+<h2>The weight of multinationals</h2>
+<ul><li><b>83,000</b> multinationals, with about <b>850,000</b> foreign subsidiaries (UNCTAD estimates)</li><li><b>Two-thirds</b> of international trade is linked to their activities</li><li><b>Almost one-third</b> is internal: goods and services exchanged between subsidiaries of the same group</li></ul>
+<h2>Where FDI went in 2025</h2>
+<p>World total: <b>$1,624bn</b> (+6%).</p>
+<div class="scroll"><table><tr><th>Region</th><th>Inflows</th><th>Change vs 2024</th></tr>
+<tr><td><b>Developed economies</b></td><td>$723bn (45%)</td><td>+11%</td></tr>
+<tr><td>North America</td><td>$344bn</td><td>−2%</td></tr>
+<tr><td>Europe</td><td>$285bn</td><td>+39%</td></tr>
+<tr><td><b>Developing economies</b></td><td>$901bn (55%)</td><td>+2%</td></tr>
+<tr><td>Asia</td><td>$644bn</td><td>+3%</td></tr>
+<tr><td>Latin America and Caribbean</td><td>$188bn</td><td>+14%</td></tr>
+<tr><td>Africa</td><td>$70bn</td><td>−26%</td></tr></table></div>
+<ul><li><b>Top hosts:</b> US $277bn, Singapore $151bn, Hong Kong $116bn, China $105bn, Brazil $77bn</li><li><b>Europe:</b> UK $75bn (21st to 6th), Germany $74bn (18th to 7th), France $22bn (10th to 17th)</li><li>South-East Asia has overtaken East Asia</li><li>Europe's +39% comes partly from financial centres and investment hubs, so it is not all new factories</li></ul>
+<h2>Why R&D means power</h2>
+<p>A multinational's power depends on its ability to keep investing in research and development. Where R&D is done, and in which sectors, shows which countries control the activities with high added value. This links Susan Strange's knowledge and production structures.</p>
+<h2>Who invests: share of corporate R&D</h2>
+<div class="scroll"><table><tr><th></th><th>2013</th><th>2019</th><th>2024</th></tr>
+<tr><td><b>US</b></td><td>35.1%</td><td>38.0%</td><td><b>47%</b> (€680.8bn)</td></tr>
+<tr><td><b>EU</b></td><td>29.4%</td><td>25.3%</td><td><b>16.2%</b> (€233.7bn)</td></tr>
+<tr><td><b>China</b></td><td>3.0%</td><td>11.7%</td><td><b>16.1%</b> (€233.2bn)</td></tr>
+<tr><td><b>Japan</b></td><td>18.9%</td><td>13.3%</td><td><b>7.8%</b> (€112.4bn)</td></tr></table></div>
+<p class="note">Read the trend, not the decimals. The sample is the top 2,000 companies in 2013 and 2024, but 2,500 in 2019. The EU still includes the UK in 2013 and 2019, not in 2024. With the UK, the EU would be near 19% in 2024: still a clear fall.</p>
+<ul><li><b>Total in 2024:</b> €1,446bn for the top 2,000 companies, against €538bn in 2013</li><li><b>Number of companies:</b> US 674, China 525, Japan 192, Germany 109, France 53</li><li><b>Inside the EU:</b> Germany €114.6bn, about half of the total, then France €46.4bn and Sweden €17.4bn</li></ul>
+<h2>In which sectors, 2024</h2>
+<div class="scroll"><table><tr><th>Share of own R&D</th><th>US</th><th>China</th><th>EU</th><th>Japan</th></tr>
+<tr><td>ICT software</td><td><b>41%</b></td><td>17%</td><td>7%</td><td>9%</td></tr>
+<tr><td>ICT hardware</td><td>21%</td><td><b>27%</b></td><td>14%</td><td>18%</td></tr>
+<tr><td>Health</td><td>23%</td><td>5%</td><td>20%</td><td>16%</td></tr>
+<tr><td>Automotive</td><td>5%</td><td>13%</td><td><b>35%</b></td><td><b>31%</b></td></tr></table></div>
+<p>These four sectors make up 80% of the R&D of the top 2,000 companies. The lecture's reading: the EU and Japan are “prisoners of their industrial models”, while China follows the American model, based on information and communication technologies.</p>
+<h2>The geography of AI, 2009–2024</h2>
+<div class="scroll"><table><tr><th></th><th>China</th><th>US</th><th>EU</th></tr>
+<tr><td>AI players (319,000)</td><td><b>64%</b></td><td>13%</td><td>6%</td></tr>
+<tr><td>AI patents (226,000)</td><td><b>76%</b></td><td>11%</td><td>3%</td></tr>
+<tr><td>AI venture capital (€74bn)</td><td>20%</td><td><b>53%</b></td><td>7%</td></tr></table></div>
+<p>China leads in numbers, the US leads in money. <span class="add">Patents differ in quality, so a high count does not prove technological leadership.</span></p>
+<p class="note">The slide on AI research contradicts itself: the chart on the left shows 82,000 Chinese players with research activity, the one on the right about 2,000 (1%). Avoid these figures in the test and use the table above.</p>
+<h2>Conclusion to remember</h2>
+<ul><li>The West still dominates, but mainly thanks to the US</li><li>The gap between the US and the EU is about <b>what</b> they research, even more than <b>how much</b></li><li>Asia is rising, but Japan falls while China climbs. They also differ in their sectors</li></ul>
+<p class="trap"><b>Trap.</b> “The EU and China invest the same, so they are equal.” The amounts are the same (16.2% and 16.1%), but not the sectors: cars first in the EU, ICT first in China.</p>`}
 ];
