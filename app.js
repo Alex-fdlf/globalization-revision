@@ -18,15 +18,18 @@ function home(){
  const d=Math.round((new Date(2026,11,15)-new Date(new Date().setHours(0,0,0,0)))/864e5);
  const when=d>1?`${d} days left`:d===1?'The test is tomorrow':d===0?'The test is today':'Test of 15 December 2026';
  const p=[['Flashcards known',CARDS.filter(c=>S.cards[c[1]]===1).length,CARDS.length],['Questions done',QUESTIONS.filter(q=>score(q)!==null).length,QUESTIONS.length],['Exercises solved',EXOS.filter(e=>S.ex[e.id]).length,EXOS.length],['Quick quiz right',QUIZ.filter(q=>S.quiz[q[1]]===1).length,QUIZ.length],['Long quizzes right',LONG.filter(q=>S.long[q[1]]===1).length,LONG.length]];
- app.innerHTML=`<h1>${when}</h1><p class="sub">Read a memo, then answer its open questions without looking. That is the closest thing to the test.</p>
- <div class="row"><a class="btn main" href="#/questions">Practise an open question</a><a class="btn" href="#/review">Review what I missed</a></div>
- <p><a class="btn" href="#/summary">Only one night? Read the summary</a></p>${stack()}<h2>Your progress</h2><div class="prog">${p.map(x=>`<div><span>${x[0]}: <b>${x[1]}</b> of ${x[2]}</span><div class="bar"><i style="width:${100*x[1]/x[2]}%"></i></div></div>`).join('')}</div>
+ app.innerHTML=`<div class="hero"><h1>${when}</h1><p class="sub">Read a memo, then answer its open questions without looking. That is the closest thing to the test.</p>
+ <div class="row"><a class="btn main" href="#/questions">Practise an open question</a><a class="btn" href="#/review">Review what I missed</a></div></div>
+ ${stack()}<h2>Your progress</h2><div class="prog">${p.map(x=>`<div><span>${x[0]}: <b>${x[1]}</b> of ${x[2]}</span><div class="bar"><i style="width:${100*x[1]/x[2]}%"></i></div></div>`).join('')}</div>
  <p class="sub">${canSave?'Progress is saved in this browser only. Your phone and your computer each keep their own.':'This browser blocks saving, so your progress will be lost when you close the page.'}</p>
  <footer><p>Based on Lectures 1 to 5. <span class="add">Dotted underline</span> marks facts or arguments added from outside the slides.</p><div id="rs"><button id="reset">Erase my progress</button></div></footer>`;
  $('#reset').onclick=()=>{$('#rs').innerHTML='<p>This erases your answers and scores in this browser.</p><div class="row"><button id="y">Erase everything</button><button id="n" class="main">Keep it</button></div>';$('#n').onclick=home;$('#n').focus();$('#y').onclick=()=>{S={cards:{},quiz:{},q:{},ex:{},long:{},runs:{},last:{}};save();home()}};
 }
-const stack=()=>`<div class="stack">${TOPICS.map(t=>`<a class="box" style="--c:var(--${t.id})" href="#/memo/${t.id}"><span><b>${t.name}</b></span><span class="s">${t.line}</span></a>`).join('')}</div>`;
-function memos(){app.innerHTML=`<h1>Memos</h1><p class="sub">One page per topic, with the definitions, figures and traps to know.</p><p><a class="btn" href="#/summary">All topics on one page</a></p>${stack()}`}
+// One line icon per topic, drawn on a 24 x 24 grid.
+const ICONS={glob:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',actors:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.3 6.3 15.7M13.2 7.3l4.5 8.4M7.5 18h9"/>',econ:'<path d="M4 20V4M4 20h16M8.5 16v-4M13 16V8M17.5 16V5"/>',theory:'<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',protect:'<path d="M12 3l8 3v5.5c0 4.6-3.3 8-8 9.5-4.7-1.5-8-4.9-8-9.5V6z"/>',power:'<path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/>',mnc:'<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/>',mix:'<path d="M3 7h4l10 10h4M18 14l3 3-3 3M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3"/>',summary:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/>'};
+const tile=(href,id,name,line,wide)=>`<a class="box${wide?' wide':''}" style="--c:var(--${id})" href="${href}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id]}</svg><span><b>${name}</b><span class="s">${line}</span></span></a>`;
+const stack=()=>`<div class="stack">${tile('#/summary','summary','Everything in one night','All five lectures on one page. About 10 minutes.',1)}${TOPICS.map(t=>tile('#/memo/'+t.id,t.id,t.name,t.line)).join('')}</div>`;
+function memos(){app.innerHTML=`<h1>Memos</h1><p class="sub">One page per topic, with the definitions, figures and traps to know.</p>${stack()}`}
 function summary(){
  app.innerHTML=`<h1>Everything in one night</h1><p class="sub">Lectures 1 to 5 on one page. Read it twice, then write two or three open questions without looking.</p>${SUMMARY}
  <h2>Now test yourself</h2><div class="row"><a class="btn main" href="#/questions" id="sq">Open questions</a><a class="btn" href="#/long/mix">Mixed quiz</a><a class="btn" href="#/memos">Full memos</a></div>`;
@@ -132,7 +135,7 @@ const longStart=(id,set,retry)=>{S.runs[id]={n:LONG.length,k:shuffle(set).map(q=
 function quizzes(){
  const info=id=>{const r=longRun(id),l=S.last[id],n=id===MIX?10*TOPICS.length:longSet(id).length;return r&&r.a.length?`In progress: question ${r.a.length+1} of ${r.k.length}`:`${n} questions${l?`. Last score: ${l[0]} of ${l[1]}`:''}`};
  app.innerHTML=`<h1>Quizzes</h1><p class="sub">These questions train the points you need in the open questions. The order changes every time, and you can stop and come back.</p>
- <div class="stack">${[...TOPICS.map(t=>t.id),MIX].map(id=>`<a class="box" style="--c:var(--${id})" href="#/long/${id}"><span><b>${longName(id)}</b></span><span class="s">${info(id)}</span></a>`).join('')}</div>
+ <div class="stack">${[MIX,...TOPICS.map(t=>t.id)].map(id=>tile('#/long/'+id,id,longName(id),info(id),id===MIX)).join('')}</div>
  <h2>Only a few minutes?</h2><a class="btn" href="#/quick">Quick quiz, 10 questions</a>`;
 }
 function long(id){

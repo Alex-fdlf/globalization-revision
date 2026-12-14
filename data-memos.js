@@ -161,7 +161,7 @@ const TOPICS = [
 <p>Knowledge comes first. It attracts talent, which feeds innovation, which builds powerful companies. Production power is the result of past investment in knowledge.</p>
 <p class="trap"><b>Trap.</b> Structural power is not simply being rich or strong. It is setting the rules that others have to follow.</p>`},
 
-{ id:'mnc', n:7, name:'FDI and R&D', src:'Lecture 5', line:'Multinationals, investment, innovation',
+{ id:'mnc', n:7, name:'FDI and R&D', src:'Lecture 5', line:'Multinationals, innovation, AI',
  memo:`
 <p class="lead">Multinationals organise most of world trade, and their power depends on R&D. The US leads by far, China has caught up with the EU, and Japan has fallen back.</p>
 <h2>Foreign direct investment (FDI)</h2>
